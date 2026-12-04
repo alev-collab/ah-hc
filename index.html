@@ -99,6 +99,8 @@ a{color:inherit}button,input,textarea,select{font:inherit;color:inherit}
 .lit .w{opacity:1;filter:none;transform:none}
 .hero p.lead{font-size:clamp(17px,1.7vw,20px);margin:22px 0 30px;max-width:32em}
 .cta-row{display:flex;flex-wrap:wrap;gap:12px}
+@media(max-width:600px){.hero .cta-row{flex-wrap:nowrap;gap:10px}.hero .cta-row .btn{flex:1 1 0;min-height:50px;padding:0 12px;font-size:15px;gap:6px;white-space:nowrap}}
+@media(max-width:350px){.hero .cta-row .btn{font-size:14px;padding:0 8px}.hero .cta-row .ar{display:none}}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 26px;border-radius:999px;font-weight:600;font-size:16px;text-decoration:none;border:0;cursor:pointer;transition:transform .25s,box-shadow .25s,background .25s}
 .btn:hover{transform:translateY(-2px)}
 .btn .ar{transition:transform .25s}.btn:hover .ar{transform:translateX(4px)}
