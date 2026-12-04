@@ -574,8 +574,8 @@ function draw(now){if(T0===null)T0=now;const it=RM?1:cl((now-T0)/2600),inC=ez(cl
       if(rise>0)add(rot(0,-hh,bz)[2]+.5,()=>{ctx.save();mouth();quad(BLC,P(bxA,byT,bz),P(bxB,byT,bz),P(bxA,byB,bz),0);ctx.restore()});
       // flaps: back lid and two dust flaps, folded open
       const flap=(pts,base)=>{const Q=pts.map(p=>P(...p));const z=pts.reduce((a,p)=>a+rot(...p)[2],0)/pts.length;add(z,()=>{const g=ctx.createLinearGradient(Q[0][0],Q[0][1],Q[2][0],Q[2][1]);g.addColorStop(0,base[0]);g.addColorStop(1,base[1]);poly(Q,g);ctx.strokeStyle='rgba(255,255,255,.45)';ctx.lineWidth=DPR*.8;ctx.stroke()})};
-      const lc=lerp(-Math.PI/2+.004,.12,oLid),LL=BD*lerp(1,1.45,oLid);flap([[-hw,-hh,hd],[hw,-hh,hd],[hw*.98,-hh-LL*Math.cos(lc),hd+LL*Math.sin(lc)],[-hw*.98,-hh-LL*Math.cos(lc),hd+LL*Math.sin(lc)]],['#dfe2e5','#f6f7f8']);
-      const fb=lerp(-Math.PI/2+.06,.62,oFl),FL=BD*lerp(.46,.8,oFl);[-1,1].forEach(sd=>{const ox=sd*FL*Math.sin(fb),oy=-FL*Math.cos(fb);flap([[sd*hw,-hh,-hd+4],[sd*hw,-hh,hd-4],[sd*hw+ox,-hh+oy,hd-hd*.35],[sd*hw+ox,-hh+oy,-hd+hd*.35]],sd<0?['#e8eaec','#fafbfc']:['#dde0e3','#f3f4f5'])});
+      const lc=lerp(-Math.PI/2+.004,.62,oLid),LL=BD*lerp(1,1.04,oLid);flap([[-hw,-hh,hd],[hw,-hh,hd],[hw*.98,-hh-LL*Math.cos(lc),hd+LL*Math.sin(lc)],[-hw*.98,-hh-LL*Math.cos(lc),hd+LL*Math.sin(lc)]],['#dfe2e5','#f6f7f8']);
+      const fb=lerp(-Math.PI/2-.08,.62,oFl),FL=BD*lerp(.46,.8,oFl);if(oFl>.01)[-1,1].forEach(sd=>{const ox=sd*FL*Math.sin(fb),oy=-FL*Math.cos(fb);flap([[sd*hw,-hh,-hd+4],[sd*hw,-hh,hd-4],[sd*hw+ox,-hh+oy,hd-hd*.35],[sd*hw+ox,-hh+oy,-hd+hd*.35]],sd<0?['#e8eaec','#fafbfc']:['#dde0e3','#f3f4f5'])});
       items.sort((a,b)=>b[0]-a[0]).forEach(it=>it[1]());
       // moving sheen across the visible faces
       window.__src=POP.map(([px,py])=>{const u=px/BLC.width,v=py/BLC.height;return P(lerp(bxA,bxB,u),lerp(byT,byB,v),bz)});
