@@ -7,19 +7,19 @@
 <title>Amala Help Center</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,500&display=swap" rel="stylesheet">
 <style>
 /* VOICE: the Amala Help Center, made cinematic: calm daytime sky, caring plain words, a story you scroll through.
    IDEA: a PrimeCell H2 box floating in the help-center sky; scrolling plays its life: open, press out, drop, fizz.
    PICTURE: a fixed canvas behind everything: feedback-tracker clouds, the 3D printed box, blister, tablets and a glass.
-   COLOUR and TYPE: tracker sky blues, white frosted panels, navy #15304b ink, accent #2268ad; Fraunces titles, Inter text.
+   COLOUR and TYPE: tracker sky blues, white frosted panels, navy #15304b ink, accent #2268ad; Fraunces throughout.
    LAYOUT: Resilia flow: hero, topic pills, track order, reach our team, FAQ bands, with full-screen story beats between. */
 :root{color-scheme:light;--ink:#15304b;--mut:#56708a;--acc:#2268ad;--accd:#1a5590;--panel:rgba(255,255,255,.88);--sh:0 18px 44px -18px rgba(18,52,96,.45);--ok:#1b8455}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 @supports not (overflow:clip){body{overflow-x:hidden}}
 html{scroll-behavior:smooth;scroll-padding-top:150px}
-body{margin:0;background:#6aa3d4;color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,sans-serif;overflow-x:clip}
+body{margin:0;background:#6aa3d4;color:var(--ink);font:16px/1.6 Fraunces,Georgia,serif;font-optical-sizing:auto;overflow-x:clip}
 h1,h2,h3{margin:0;line-height:1.08;text-wrap:balance}
 .sky-t{color:#fff;text-shadow:0 2px 18px rgba(18,52,96,.45)}
 a{color:inherit}button,input,textarea,select{font:inherit;color:inherit}
@@ -130,7 +130,8 @@ a{color:inherit}button,input,textarea,select{font:inherit;color:inherit}
 </section>
 
 <style>
-.topics{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:0fr;transition:grid-template-rows .45s cubic-bezier(.2,.7,.2,1)}.topics>.pills{overflow:hidden;width:100%;max-width:none;padding-block:0;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}.hdr.pl .topics>.pills{opacity:1;visibility:visible}.hdr.pl .topics{grid-template-rows:1fr}.hdr.pl .topics>.pills{overflow-x:auto;padding-block:2px 12px}
+.topics{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:0fr;transition:grid-template-rows .45s cubic-bezier(.2,.7,.2,1)}.topics>.pills{overflow:hidden;width:100%;max-width:none;padding-block:0;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}.hdr.pl .topics>.pills{opacity:1;visibility:visible}.hdr.pl .topics{grid-template-rows:1fr}
+.hdr .in nav{transition:opacity .3s,visibility .3s}.hdr.pl .in nav{opacity:0;visibility:hidden;pointer-events:none}.hdr.pl .topics>.pills{overflow-x:auto;padding-block:2px 12px}
 .pills{position:relative;display:flex;justify-content:safe center;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:2px max(4vw,18px);max-width:1240px;margin:0 auto}
 .pills::-webkit-scrollbar{display:none}
 .pills a{flex:none;border:1px solid rgba(21,48,75,.08);scroll-snap-align:start;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px 0 8px;border-radius:999px;background:rgba(255,255,255,.92);color:var(--ink);text-decoration:none;font-weight:600;font-size:14px;box-shadow:0 8px 20px -12px rgba(18,52,96,.5);transition:background .25s,color .25s,transform .25s}
