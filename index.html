@@ -647,7 +647,11 @@ function drawGlass(gx,gTop,gBot,gH,gTw,gBw,wl,tabs,tw,fz,dis,dt,t,port){
   ctx.fillStyle='rgba(215,236,248,.28)';ctx.beginPath();ctx.ellipse(gx,wl,wr,ry(wl),0,0,6.283);ctx.fill();
   ctx.strokeStyle='rgba(255,255,255,.75)';ctx.lineWidth=1.3*DPR;ctx.beginPath();ctx.ellipse(gx,wl,wr,ry(wl),0,0,Math.PI);ctx.stroke();
   ctx.strokeStyle='rgba(40,80,120,.25)';ctx.beginPath();ctx.ellipse(gx,wl,wr,ry(wl),0,Math.PI,0);ctx.stroke();
-  if(fz>0){for(let i=0;i<120;i++){const a=(i*2.399+t*.15)%6.283,rr=Math.sqrt(((i*.618)%1))*.92,xx=gx+Math.cos(a)*wr*rr,yy=wl+Math.sin(a)*ry(wl)*rr;ctx.fillStyle=`rgba(255,255,255,${fz*(.35+.4*((i*.37)%1))})`;ctx.beginPath();ctx.arc(xx,yy,(.6+((i*.53)%1)*1.3)*DPR,0,6.283);ctx.fill()}}
+  // surface: foam gathers where each bubble stream breaks the surface, with bubbles popping in it
+  if(fz>0){tabs.forEach((tb,k)=>{if(!tb.inW)return;const fx=cl(tb.x,gx-wr*.8,gx+wr*.8);
+    const fg=ctx.createRadialGradient(fx,wl,0,fx,wl,tw*2.6);fg.addColorStop(0,`rgba(255,255,255,${.32*fz})`);fg.addColorStop(1,'rgba(255,255,255,0)');ctx.save();ctx.translate(fx,wl);ctx.scale(1,ry(wl)/(tw*2.6)*1.4);ctx.translate(-fx,-wl);ctx.fillStyle=fg;ctx.beginPath();ctx.arc(fx,wl,tw*2.6,0,6.283);ctx.fill();ctx.restore();
+    for(let i=0;i<Math.round(16*fz);i++){const sd=k*97+i,ph=(t*(.9+(sd%7)*.13)+sd*.618)%1,ang=sd*2.399,rad=tw*2*Math.sqrt((sd*.371)%1),xx=fx+Math.cos(ang)*rad,yy=wl+Math.sin(ang)*rad*ry(wl)/(tw*2.2),rr=(.7+(sd%5)*.35)*DPR*(.6+ph*.6);
+      ctx.strokeStyle=`rgba(255,255,255,${(1-ph)*.85*fz})`;ctx.lineWidth=.8*DPR;ctx.beginPath();ctx.arc(xx,yy,rr,0,6.283);ctx.stroke()}})}
   ctx.save();ctx.beginPath();ctx.moveTo(X(gTop,-1,wt)-tw,gTop-gH*.4);ctx.lineTo(X(gTop,1,wt)+tw,gTop-gH*.4);ctx.lineTo(X(wl,1,wt),wl+ry(wl)*.6);ctx.lineTo(X(wl,-1,wt),wl+ry(wl)*.6);ctx.closePath();ctx.clip();tabs.forEach(tb=>{if(tb.vis&&!tb.inW&&tb.inGlass)drawTab(tb.x,tb.y,tw,tb.r)});ctx.restore();
   // splash: ripple rings, a crown of droplets and a burst of bubbles when each tablet hits the water
   tabs.forEach((tb,k)=>{const sp=SPL[k];if(tb.inW&&!sp.on){sp.on=1;sp.t=t;sp.x=tb.x;for(let i=0;i<46;i++)bubs.push({x:tb.x+(Math.random()-.5)*tw*2.2,y:wl+Math.random()*gH*.12,r:(.6+Math.random()*1.8)*DPR,v:(30+Math.random()*70)*DPR,w:Math.random()*6.28,a:1})}if(!tb.inW)sp.on=0;
