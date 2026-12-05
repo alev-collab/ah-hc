@@ -588,23 +588,24 @@ function draw(now){if(T0===null)T0=now;const it=RM?1:cl((now-T0)/2600),inC=ez(cl
   // ---- the glass rises into view as the camera pans down ----
   const gH=H*(port?.44:.58),gTw=gH*.64,gBw=gH*.54,gx=W*(port?.62:.7),gBot=H*(port?.9:.93)+(1-pan)*H*1.05,gTop=gBot-gH,wl=gTop+gH*.22;
   const edgeX=(y,side)=>{const k=(y-gTop)/gH;return gx+side*lerp(gTw/2,gBw/2,k)};
-  const fz=ez(seg(S,2.55,3.05)),dis=ezio(seg(S,2.85,3.65));
+  let fz=ez(seg(S,2.55,3.05)),dis=ezio(seg(S,2.85,3.65));
   const tw=Math.min(W,H)*(port?.04:.034);
   // tablet path: out of the blister, through the air, into the water, down to the bottom
   const bl=window.__bl;
   const tabs=[0,1].map(k=>{
-    const popS=1.5+k*.06,fallA=1.9+k*.06,fallB=2.5+k*.05,sinkB=2.78+k*.05;
+    const popS=1.5+k*.04,fallA=1.85+k*.04,fallB=2.45+k*.04,sinkB=2.75+k*.04;
     let sx,sy;const sp=window.__src;if(sp){sx=sp[k][0];sy=sp[k][1]}else{sx=W*.7;sy=-50}
     const pop=ez(seg(S,popS,popS+.16));const px=sx+(k?1:-1)*tw*.5*pop,py=sy-tw*1.8*pop;
-    const sxw=gx+(k?.22:-.18)*gBw,syw=wl,bx=gx+(k?.18:-.14)*gBw,by=gBot-gH*.105-k*tw*.3;
+    const sxw=gx+(k?.22:-.18)*gBw,syw=wl+tw*1.4,bx=gx+(k?.18:-.14)*gBw,by=gBot-gH*.105-k*tw*.3;
     let x,y,r,vis=S>=popS;const f=seg(S,fallA,fallB),sk=ezio(seg(S,fallB,sinkB));
     if(S<fallA){x=px;y=py;r=pop*.9}
     else if(S<fallB){const e=ein(f);x=lerp(px,sxw,ez(f));y=lerp(py,syw,e)-Math.sin(f*Math.PI)*H*.08;r=.6+f*7}
     else{x=lerp(sxw,bx,sk);y=lerp(syw,by,sk);r=lerp(7.6,4*Math.PI+1.4,sk)}
-    return{x,y,r,vis,inW:S>=fallB,hitS:fallB}});
+    const inGlass=S>=fallA&&y>gTop-gH*.02&&Math.abs(x-gx)<gTw*.5;
+    return{x,y,r,vis,inW:S>=fallB||(S>=fallA&&y>wl+tw*.25),inGlass}});
   if(gBot-gH<H+20)drawGlass(gx,gTop,gBot,gH,gTw,gBw,wl,tabs,tw,fz,dis,dt,t,port);
   // tablets in the air (in front of everything)
-  tabs.forEach(tb=>{if(tb.vis&&!tb.inW)drawTab(tb.x,tb.y,tw,tb.r)});
+  tabs.forEach(tb=>{if(tb.vis&&!tb.inW&&!(tb.inGlass&&gBot-gH<H+20))drawTab(tb.x,tb.y,tw,tb.r)});
   drawBand(bands[2],t,lift-(1-inC)*.9,-(1-inC)*W*.2,inC*(1-pan*.35));
   const hz=ctx.createLinearGradient(0,H*.8,0,H);hz.addColorStop(0,'rgba(230,242,252,0)');hz.addColorStop(1,'rgba(230,242,252,.35)');ctx.fillStyle=hz;ctx.fillRect(0,H*.8,W,H*.2);
 }
@@ -612,6 +613,7 @@ function drawTab(x,y,w,r){ctx.save();ctx.translate(x,y);const R=w*.78,sq=.22+.7*
 
 
 const snap=document.createElement('canvas'),sctx=snap.getContext('2d');let GF=0,SNY=-1e9;
+const SPL=[{on:0,t:0,x:0},{on:0,t:0,x:0}];
 const BUB=(()=>{const c=document.createElement('canvas');c.width=c.height=32;const g=c.getContext('2d');g.fillStyle='rgba(255,255,255,.55)';g.beginPath();g.arc(16,16,13,0,6.283);g.fill();g.strokeStyle='rgba(255,255,255,.9)';g.lineWidth=2.4;g.stroke();return c})();
 const STRIPC=document.createElement('canvas'),stx=STRIPC.getContext('2d');let STRIPK='';
 function drawGlass(gx,gTop,gBot,gH,gTw,gBw,wl,tabs,tw,fz,dis,dt,t,port){
@@ -633,8 +635,8 @@ function drawGlass(gx,gTop,gBot,gH,gTw,gBw,wl,tabs,tw,fz,dis,dt,t,port){
   // tablets on the bottom with a milky dissolving cloud
   tabs.forEach(tb=>{if(!(tb.vis&&tb.inW))return;if(fz>0){const c=ctx.createRadialGradient(tb.x,tb.y,0,tb.x,tb.y,tw*3.2);c.addColorStop(0,`rgba(235,242,248,${.45*fz})`);c.addColorStop(1,'rgba(235,242,248,0)');ctx.fillStyle=c;ctx.beginPath();ctx.arc(tb.x,tb.y,tw*3.2,0,6.283);ctx.fill()}drawTab(tb.x,tb.y,tw*(1-.65*dis),tb.r)});
   // fizz: dense streams of tiny bubbles
-  const want=fz*(port?6:9);
-  for(let i=0;i<want*dt*60;i++){if(bubs.length>700)break;const tb=tabs[Math.random()<.5?0:1];if(!tb.inW)break;const big=Math.random()<.12;bubs.push({x:tb.x+(Math.random()-.5)*tw*1.4,y:tb.y-tw*.2,r:(big?1.6+Math.random()*1.6:.5+Math.random()*1)*DPR,v:(big?90:60+Math.random()*80)*DPR,w:Math.random()*6.28,a:.9})}
+  const want=fz*(port?10:15);
+  for(let i=0;i<want*dt*60;i++){if(bubs.length>1100)break;const tb=tabs[Math.random()<.5?0:1];if(!tb.inW)break;const big=Math.random()<.12;bubs.push({x:tb.x+(Math.random()-.5)*tw*1.4,y:tb.y-tw*.2,r:(big?1.6+Math.random()*1.6:.5+Math.random()*1)*DPR,v:(big?90:60+Math.random()*80)*DPR,w:Math.random()*6.28,a:.9})}
   for(let i=bubs.length-1;i>=0;i--){const b=bubs[i];b.v+=dt*40*DPR;b.y-=b.v*dt;b.w+=dt*5;b.x+=Math.sin(b.w)*.35*DPR;if(b.y<wl+ry(wl)*.4){b.a-=dt*5}if(b.a<=0){bubs.splice(i,1);continue}
     ctx.globalAlpha=b.a;const d=b.r*2.3;ctx.drawImage(BUB,b.x-d/2,b.y-d/2,d,d)}
   ctx.globalAlpha=1;
@@ -645,7 +647,14 @@ function drawGlass(gx,gTop,gBot,gH,gTw,gBw,wl,tabs,tw,fz,dis,dt,t,port){
   ctx.fillStyle='rgba(215,236,248,.28)';ctx.beginPath();ctx.ellipse(gx,wl,wr,ry(wl),0,0,6.283);ctx.fill();
   ctx.strokeStyle='rgba(255,255,255,.75)';ctx.lineWidth=1.3*DPR;ctx.beginPath();ctx.ellipse(gx,wl,wr,ry(wl),0,0,Math.PI);ctx.stroke();
   ctx.strokeStyle='rgba(40,80,120,.25)';ctx.beginPath();ctx.ellipse(gx,wl,wr,ry(wl),0,Math.PI,0);ctx.stroke();
-  if(fz>0){for(let i=0;i<70;i++){const a=(i*2.399+t*.15)%6.283,rr=Math.sqrt(((i*.618)%1))*.92,xx=gx+Math.cos(a)*wr*rr,yy=wl+Math.sin(a)*ry(wl)*rr;ctx.fillStyle=`rgba(255,255,255,${fz*(.35+.4*((i*.37)%1))})`;ctx.beginPath();ctx.arc(xx,yy,(.6+((i*.53)%1)*1.3)*DPR,0,6.283);ctx.fill()}}
+  if(fz>0){for(let i=0;i<120;i++){const a=(i*2.399+t*.15)%6.283,rr=Math.sqrt(((i*.618)%1))*.92,xx=gx+Math.cos(a)*wr*rr,yy=wl+Math.sin(a)*ry(wl)*rr;ctx.fillStyle=`rgba(255,255,255,${fz*(.35+.4*((i*.37)%1))})`;ctx.beginPath();ctx.arc(xx,yy,(.6+((i*.53)%1)*1.3)*DPR,0,6.283);ctx.fill()}}
+  ctx.save();ctx.beginPath();ctx.moveTo(X(gTop,-1,wt)-tw,gTop-gH*.4);ctx.lineTo(X(gTop,1,wt)+tw,gTop-gH*.4);ctx.lineTo(X(wl,1,wt),wl+ry(wl)*.6);ctx.lineTo(X(wl,-1,wt),wl+ry(wl)*.6);ctx.closePath();ctx.clip();tabs.forEach(tb=>{if(tb.vis&&!tb.inW&&tb.inGlass)drawTab(tb.x,tb.y,tw,tb.r)});ctx.restore();
+  // splash: ripple rings, a crown of droplets and a burst of bubbles when each tablet hits the water
+  tabs.forEach((tb,k)=>{const sp=SPL[k];if(tb.inW&&!sp.on){sp.on=1;sp.t=t;sp.x=tb.x;for(let i=0;i<46;i++)bubs.push({x:tb.x+(Math.random()-.5)*tw*2.2,y:wl+Math.random()*gH*.12,r:(.6+Math.random()*1.8)*DPR,v:(30+Math.random()*70)*DPR,w:Math.random()*6.28,a:1})}if(!tb.inW)sp.on=0;
+    const age=t-sp.t;if(!sp.on||age>1.1||RM)return;const q=age/1.1;
+    for(let r=0;r<3;r++){const qq=cl(q*1.5-r*.22);if(qq<=0||qq>=1)continue;ctx.strokeStyle=`rgba(255,255,255,${(1-qq)*.8})`;ctx.lineWidth=(1.8-r*.4)*DPR;ctx.beginPath();ctx.ellipse(sp.x,wl,Math.min(wr*.95,tw*(.8+5*qq)),Math.min(ry(wl),ry(wl)*(.25+.9*qq)),0,0,6.283);ctx.stroke()}
+    if(age<.55){const dq=age/.55;for(let d=0;d<9;d++){const ang=-Math.PI/2+(d-4)*.32,v=tw*(2.4+(d%3)*.7),xx=sp.x+Math.cos(ang)*v*dq*1.2,yy=wl-Math.sin(-ang)*v*dq*1.9+dq*dq*v*2.6;ctx.fillStyle=`rgba(255,255,255,${(1-dq)*.9})`;ctx.beginPath();ctx.arc(xx,yy,(1.6+(d%2))*DPR*(1-dq*.4),0,6.283);ctx.fill()}}
+  });
   // thick glass base
   ctx.save();ctx.beginPath();ctx.ellipse(gx,floor,X(floor,1,wt)-gx,ry(floor),0,0,6.283);ctx.moveTo(X(floor,-1),floor);ctx.lineTo(X(gBot,-1),gBot);ctx.ellipse(gx,gBot,X(gBot,1)-gx,ry(gBot),0,Math.PI,0,true);ctx.lineTo(X(floor,1),floor);
   g=ctx.createLinearGradient(0,floor-ry(floor),0,gBot+ry(gBot));g.addColorStop(0,'rgba(200,228,245,.35)');g.addColorStop(.5,'rgba(90,140,180,.32)');g.addColorStop(1,'rgba(230,245,255,.5)');ctx.fillStyle=g;ctx.fill();ctx.restore();
